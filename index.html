@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squeezer - Optimasi Gambar Online | Rivan Alamsyah</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Alat kompresi gambar online gratis terbaik untuk JPG, PNG, dan WebP. Optimalkan ukuran file hingga 90% tanpa kehilangan kualitas visual. Aman, cepat, dan 100% diproses di browser Anda tanpa upload ke server.">
+    <meta name="keywords" content="kompres gambar online, optimasi gambar, kecilkan ukuran foto, compress jpg png, image optimizer free, optimasi website, kompresi lossy lossless, squeezer image tool">
+    <meta name="author" content="Squeezer Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://squeezer.app/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://squeezer.app/">
+    <meta property="og:title" content="Squeezer - Optimasi Gambar Online Profesional & Aman">
+    <meta property="og:description" content="Kompresi gambar batch tingkat lanjut langsung di browser. Hemat bandwidth tanpa mengorbankan kualitas. Coba sekarang gratis!">
+    <meta property="og:image" content="https://squeezer.app/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://squeezer.app/">
+    <meta property="twitter:title" content="Squeezer - Optimasi Gambar Cepat & Aman">
+    <meta property="twitter:description" content="Kompres file gambar besar dengan mudah. Teknologi kompresi cerdas yang menjaga detail visual.">
+    <meta property="twitter:image" content="https://squeezer.app/twitter-image.jpg">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Squeezer Image Optimizer",
+      "operatingSystem": "Web Browser",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      },
+      "description": "Professional client-side image optimization tool supporting batch processing and high retention of visual quality.",
+      "featureList": "Batch processing, Privacy-focused (local processing), Adjustable quality, Format conversion",
+      "screenshot": "https://squeezer.app/screenshot.jpg"
+    }
+    </script>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="min-h-screen custom-scrollbar antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Modern Glass Gradient Background -->
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/20 blur-[130px] rounded-full mix-blend-screen animate-pulse-slow"></div>
+        <div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-indigo-600/10 blur-[130px] rounded-full mix-blend-screen animate-pulse-slow" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-sky-900/5 blur-[100px] rounded-full"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDI1Ii8+Cjwvc3ZnPg==')] opacity-20"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-4 z-40 mx-4 md:mx-auto max-w-6xl glass-card rounded-2xl border border-white/10 shadow-2xl shadow-black/20">
+        <div class="px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-blue-500 blur-lg opacity-40 group-hover:opacity-60 transition-opacity"></div>
+                    <div class="relative w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center font-bold text-white shadow-inner border border-white/10">S</div>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white leading-none">Squeezer</h1>
+                    <span class="text-[10px] uppercase tracking-wider text-blue-400 font-semibold">Pro Edition</span>
+                </div>
+            </div>
+            
+            <div id="batchStats" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400 bg-slate-900/50 px-6 py-2.5 rounded-xl border border-white/5 backdrop-blur-sm shadow-inner">
+                <div class="flex flex-col items-center leading-none">
+                    <span class="text-[10px] uppercase text-slate-500 mb-1">Processed</span>
+                    <span id="countProcessed" class="text-white font-bold">0</span>
+                </div>
+                <div class="w-px h-8 bg-white/10"></div>
+                <div class="flex flex-col items-center leading-none">
+                    <span class="text-[10px] uppercase text-slate-500 mb-1">Total Saved</span>
+                    <span id="totalSaved" class="text-green-400 font-bold">0 MB</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 md:py-20 relative">
+        
+        <!-- Hero Section -->
+        <section class="text-center mb-16 relative">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-widest mb-8 hover:bg-blue-500/20 transition-colors cursor-default">
+                <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                WebAssembly Powered v2.0
+            </div>
+            
+            <h2 class="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-slate-400 mb-6 tracking-tight drop-shadow-sm">
+                Optimasi Gambar,<br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-400">Tanpa Kompromi.</span>
+            </h2>
+            
+            <p class="text-slate-400 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-10">
+                Kompresi batch tingkat enterprise untuk profesional. Hemat bandwidth hingga 90% dengan teknologi pemrosesan lokal yang <span class="text-white font-semibold">100% Aman & Privat</span>.
+            </p>
+
+            <!-- Feature Pills -->
+            <div class="flex flex-wrap justify-center gap-4 mb-16 text-sm font-medium text-slate-300">
+                <div class="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/5">
+                    <svg class="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>Unlimited Batch</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/5">
+                    <svg class="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <span>No Server Upload</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/5">
+                    <svg class="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <span>Ultra Fast</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Tool Area -->
+        <section id="tool" class="scroll-mt-24">
+            <!-- Controls Toolbar -->
+            <div class="glass-card rounded-t-3xl p-1 border-b-0 backdrop-blur-xl relative z-10">
+                <div class="bg-slate-900/40 rounded-[20px] p-6 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    
+                    <!-- Quality Control -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <label class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                Kualitas & Kompresi
+                            </label>
+                            <span id="qualityValDisplay" class="text-xs font-mono font-bold bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded shadow-inner ring-1 ring-blue-500/20">0.92</span>
+                        </div>
+                        <input type="range" id="quality" min="0.1" max="1.0" step="0.01" value="0.92" class="w-full h-1.5 bg-slate-700/50 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400 transition-all">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-bold tracking-wider uppercase">
+                            <span>Max Compression</span>
+                            <span>Lossless</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Advanced Settings Group -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Limit (MB)</label>
+                            <div class="relative group">
+                                <input type="number" id="maxSize" value="15" class="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all font-mono text-sm placeholder-slate-600">
+                                <span class="absolute right-3 top-2.5 text-xs text-slate-500 font-bold pointer-events-none group-focus-within:text-blue-400">MB</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Max Width</label>
+                            <div class="relative">
+                                <select id="resLimit" class="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all appearance-none text-sm cursor-pointer hover:bg-slate-800">
+                                    <option value="99999" class="bg-slate-900">Original</option>
+                                    <option value="5000" selected class="bg-slate-900">5K (5000px)</option>
+                                    <option value="3840" class="bg-slate-900">4K (3840px)</option>
+                                    <option value="1920" class="bg-slate-900">FHD (1920px)</option>
+                                </select>
+                                <div class="absolute right-3 top-3 pointer-events-none text-slate-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button id="downloadAllBtn" class="hidden h-full lg:flex flex-col items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl p-4 hover:shadow-lg hover:shadow-blue-500/25 transition-all group active:scale-95 border border-white/10">
+                        <div class="flex items-center gap-2 text-white font-bold mb-1">
+                            <svg class="w-5 h-5 group-hover:translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            <span>Download All</span>
+                        </div>
+                        <span class="text-[10px] text-blue-200 font-medium">Simpan sebagai ZIP (Multi-file)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Area -->
+            <div id="dropZone" class="drop-zone glass-card rounded-b-[3rem] rounded-t-none border-t-0 p-16 md:p-24 text-center cursor-pointer group relative overflow-hidden transition-all duration-500 hover:bg-slate-800/30">
+                <input type="file" id="fileInput" multiple accept="image/*" class="hidden">
+                
+                <!-- Animated Background in Dropzone -->
+                <div class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-blue-500/10 blur-[80px] rounded-full"></div>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="w-24 h-24 bg-gradient-to-tr from-slate-800 to-slate-700 rounded-3xl flex items-center justify-center mb-6 shadow-2xl shadow-black/50 border border-white/10 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-400 group-hover:text-blue-300 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-3 tracking-tight">Drop Images Here</h3>
+                    <p class="text-slate-400 text-lg">Support gambar JPG, PNG, WEBP, BMP</p>
+                    <div class="mt-8">
+                        <span class="px-6 py-3 rounded-full bg-white/5 border border-white/10 text-sm font-semibold text-white hover:bg-white/10 transition-colors shadow-lg shadow-black/20">
+                            atau Klik untuk Memilih
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div id="loader" class="hidden my-8 glass-card p-6 rounded-2xl animate-fade-in relative overflow-hidden">
+                <div class="absolute inset-0 bg-blue-500/5 animate-pulse"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <span id="loaderText" class="text-xs font-bold text-blue-400 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+                            Sedang Mengoptimalkan...
+                        </span>
+                        <span id="loaderPercent" class="font-mono text-sm font-bold text-white">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden border border-white/5">
+                        <div id="loaderBar" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-full w-0 transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.5)]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Grid -->
+            <div id="results" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+                <!-- Results populated by JS -->
+            </div>
+        </section>
+
+        <!-- SEO Content: Benefits -->
+        <section class="mt-32 pt-16 border-t border-white/5">
+            <div class="grid md:grid-cols-3 gap-12 text-center md:text-left">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-blue-900/30 rounded-lg flex items-center justify-center border border-blue-500/20 mx-auto md:mx-0">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Lighting Fast</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Menggunakan WebAssembly untuk performa native-speed langsung di browser tanpa delay upload/download.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-purple-900/30 rounded-lg flex items-center justify-center border border-purple-500/20 mx-auto md:mx-0">
+                        <svg class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Privasi Terjamin</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">File Anda tidak pernah meninggalkan perangkat. Proses kompresi 100% lokal dan offline-ready.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-green-900/30 rounded-lg flex items-center justify-center border border-green-500/20 mx-auto md:mx-0">
+                        <svg class="w-6 h-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Kualitas Visual</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Algoritma cerdas mempertahankan detail penting sambil membuang metadata yang tidak perlu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEO Content: FAQ -->
+        <section id="faq" class="mt-20">
+            <h3 class="text-2xl font-bold text-white mb-8 text-center">Frequently Asked Questions</h3>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <details class="glass-card rounded-xl group p-4 [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between text-slate-200 font-semibold group-open:text-blue-400 transition">
+                        Apakah file saya diupload ke server?
+                        <span class="ml-4 flex-shrink-0 transition duration-300 group-open:-rotate-180">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </span>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-400 text-sm">
+                        Tidak sama sekali. Squeezer menggunakan teknologi browser modern untuk memproses gambar secara lokal di komputer/HP Anda. Privasi Anda 100% aman.
+                    </p>
+                </details>
+
+                <details class="glass-card rounded-xl group p-4 [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between text-slate-200 font-semibold group-open:text-blue-400 transition">
+                        Berapa batas ukuran file?
+                        <span class="ml-4 flex-shrink-0 transition duration-300 group-open:-rotate-180">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </span>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-400 text-sm">
+                        Secara teknis tidak ada batas karena diproses di RAM perangkat Anda. Namun untuk performa terbaik, kami merekomendasikan file dibawah 50MB per gambar.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-white/5 bg-slate-900/50 backdrop-blur-md mt-12">
+        <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-sm text-slate-500 font-medium text-center md:text-left">
+                &copy; 2026 <span class="text-white">Rivan Alamsyah</span>. All rights reserved.
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm font-medium text-slate-400">
+                <a href="mailto:alamsyahrivan14@gmail.com" class="hover:text-blue-400 transition-colors flex items-center gap-2 group">
+                    <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    Email
+                </a>
+                <a href="https://wa.me/6285591142923" target="_blank" class="hover:text-green-400 transition-colors flex items-center gap-2 group">
+                    <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg>
+                    WhatsApp
+                </a>
+                <a href="https://github.com/rivanalamsyah" target="_blank" class="hover:text-white transition-colors flex items-center gap-2 group">
+                    <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                    GitHub
+                </a>
+                <a href="https://instagram.com/rivanalamsyah" target="_blank" class="hover:text-pink-400 transition-colors flex items-center gap-2 group">
+                    <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069-3.204 0-3.584-.012-4.849-.069-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.069-1.644-.069-4.849 0-3.204.013-3.583.069-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Application Script -->
+    <script src="./js/script.js"></script>
+
+</body>
+</html>
